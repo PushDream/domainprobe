@@ -312,6 +312,24 @@ def build_parser():
         help="Exit with code 2 if a finding at or above this severity is present",
     )
 
+    risk_parser = subparsers.add_parser(
+        "risk-score",
+        help="Score newly observed domain risk from registration signals (RDAP)",
+    )
+    risk_parser.add_argument("domain", help="Domain name to score")
+    risk_parser.add_argument(
+        "--format",
+        choices=["text", "json"],
+        default="text",
+        help="Output format",
+    )
+    risk_parser.add_argument(
+        "--fail-on-score",
+        type=int,
+        default=None,
+        help="Exit with code 2 if the risk score is at or above this value",
+    )
+
     return parser
 
 
@@ -373,6 +391,22 @@ def run_cli(argv):
             print(render_audit_text(audit))
 
         return 2 if should_fail(audit["findings"], args.fail_on) else 0
+
+    if args.command == "risk-score":
+        from modules.risk_score import risk_score, render_text
+        try:
+            result = risk_score(args.domain)
+        except Exception as e:
+            print(f"Risk scoring failed for {args.domain}: {e}")
+            return 1
+        if args.format == "json":
+            import json
+            print(json.dumps(result, indent=2, default=str))
+        else:
+            print(render_text(result))
+        if args.fail_on_score is not None and result["score"] >= args.fail_on_score:
+            return 2
+        return 0
 
     return 0
 

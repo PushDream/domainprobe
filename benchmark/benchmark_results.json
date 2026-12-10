@@ -1,0 +1,117 @@
+{
+  "reference_date": "2026-05-31",
+  "malicious": {
+    "rows": 1520049,
+    "with_created_date": 1362459,
+    "age_days_at_ref": {
+      "n": 1362459,
+      "median": 194,
+      "p10": 48,
+      "p25": 95,
+      "p75": 475,
+      "p90": 1599,
+      "p99": 7332
+    }
+  },
+  "benign": {
+    "sampled": 600,
+    "with_rdap_creation": 379,
+    "age_days_at_ref": {
+      "n": 379,
+      "median": 5700,
+      "p10": 575,
+      "p25": 2685,
+      "p75": 8767,
+      "p90": 10751,
+      "p99": 13745
+    }
+  },
+  "flag_rate_by_age_threshold_days": {
+    "7": {
+      "malicious_pct": 1.01,
+      "benign_pct": 1.06
+    },
+    "30": {
+      "malicious_pct": 5.84,
+      "benign_pct": 1.06
+    },
+    "90": {
+      "malicious_pct": 23.63,
+      "benign_pct": 4.49
+    },
+    "180": {
+      "malicious_pct": 48.49,
+      "benign_pct": 5.54
+    },
+    "365": {
+      "malicious_pct": 64.1,
+      "benign_pct": 8.71
+    },
+    "730": {
+      "malicious_pct": 82.71,
+      "benign_pct": 11.35
+    }
+  },
+  "flag_rate_by_age_score": {
+    "age score >=40 (~<=40 days)": {
+      "malicious_pct": 8.06,
+      "benign_pct": 1.32
+    },
+    ">=30 (~<=92 days)": {
+      "malicious_pct": 24.1,
+      "benign_pct": 4.49
+    },
+    ">=20 (~<=165 days)": {
+      "malicious_pct": 46.51,
+      "benign_pct": 5.28
+    },
+    ">=10 (~<=290 days)": {
+      "malicious_pct": 58.71,
+      "benign_pct": 8.18
+    }
+  },
+  "auc_age_signal": 0.9034,
+  "top10_registrars_share_pct_of_dated": 58.1,
+  "top_registrars": [
+    [
+      "Gname.com Pte. Ltd.",
+      169643
+    ],
+    [
+      "DYNADOT LLC",
+      136314
+    ],
+    [
+      "NameSilo, LLC",
+      118589
+    ],
+    [
+      "NAMECHEAP INC",
+      96648
+    ],
+    [
+      "GoDaddy.com, LLC",
+      89516
+    ],
+    [
+      "Spaceship, Inc.",
+      52949
+    ],
+    [
+      "NameCheap, Inc.",
+      42430
+    ],
+    [
+      "PDR Ltd. d/b/a PublicDomainRegistry.com",
+      27744
+    ],
+    [
+      "Dynadot Inc",
+      26729
+    ],
+    [
+      "NICENIC INTERNATIONAL GROUP CO., LIMITED",
+      22789
+    ]
+  ]
+}

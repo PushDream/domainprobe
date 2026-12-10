@@ -66,10 +66,10 @@ domainprobe
 # Domain health diagnosis
 python3 domainprobe.py diagnose-domain example.com
 
-# Website diagnosis — redirects, SSL, CDN, HTTP headers
+# Website diagnosis, redirects, SSL, CDN, HTTP headers
 python3 domainprobe.py diagnose-website example.com
 
-# Email deliverability — SPF, DKIM, DMARC, MX, RBL
+# Email deliverability, SPF, DKIM, DMARC, MX, RBL
 python3 domainprobe.py diagnose-email example.com
 
 # Full actionable audit
@@ -104,12 +104,17 @@ Email deliverability: SPF (recursive), DMARC, DKIM (28 selectors), MX reachabili
 ### `audit <domain>`
 Actionable audit across all dimensions with severity-ranked findings and fix recommendations.
 
+### `risk-score <domain>`
+Newly observed domain risk score (0–100) from RDAP registration signals: domain age, registration term, recent registry changes, hold statuses and DNSSEC. Every point is explained in plain language. Age is treated as a risk signal for triage, never as proof of abuse. Supports `--format json` and `--fail-on-score N` (exit code 2 at or above N).
+
+Benchmarked against 1.36M dated malicious domains from the Jan–May 2026 VirusTotal dataset (arXiv:2606.11111): the age signal achieves AUC 0.90, flagging 48.5% of malicious domains at a 180-day threshold against 5.5% of benign Tranco domains. See [docs/risk-scoring-benchmark.md](docs/risk-scoring-benchmark.md) for method, results and limitations, and [docs/risk-scoring-writeup.md](docs/risk-scoring-writeup.md) for the story behind it.
+
 **Common flags** (all four commands):
 
 | Flag | Values | Default | Description |
 |---|---|---|---|
 | `--format` | `text`, `json` | `text` | Output format |
-| `--output FILE` | path | — | Write report to file |
+| `--output FILE` | path |, | Write report to file |
 | `--fail-on` | `never`, `critical`, `high`, `medium`, `low` | `never` | Exit code 2 if finding at or above severity |
 
 ---
@@ -136,7 +141,7 @@ python3 -m unittest tests/smoke_test.py -v
 
 ```
 domainprobe/
-├── domainprobe.py          # Entry point — CLI + interactive menu
+├── domainprobe.py          # Entry point, CLI + interactive menu
 ├── requirements.txt
 ├── pyproject.toml
 ├── LICENSE
@@ -155,8 +160,8 @@ domainprobe/
 │   ├── session.py          # In-session result storage + JSON/CSV export
 │   └── whois_rdap.py       # WHOIS, RDAP, EPP decoder
 └── tests/
-    ├── test_spf.py         # Unit tests — SPF, DMARC, grading, CLI args
-    └── smoke_test.py       # Integration tests — real DNS/network
+    ├── test_spf.py         # Unit tests, SPF, DMARC, grading, CLI args
+    └── smoke_test.py       # Integration tests, real DNS/network
 ```
 
 ---
@@ -164,5 +169,5 @@ domainprobe/
 ## Notes
 
 - Keep generated reports and session exports out of git (covered by `.gitignore`)
-- The tool never modifies DNS records — it is read-only
+- The tool never modifies DNS records, it is read-only
 - Zone transfer tests and subdomain enumeration are scoped to the domain you enter; use only on domains you own or have authorisation to test
